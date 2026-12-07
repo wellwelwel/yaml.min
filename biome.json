@@ -7,6 +7,7 @@
       "!**/node_modules",
       "!**/lib",
       "!**/browser",
+      "!**/website/dist",
       "!**/benchmark",
       "!**/coverage-reports",
       "!**/test/__snapshots__"
@@ -213,7 +214,52 @@
       }
     },
     {
-      "includes": ["**/mcr.config.ts"],
+      "includes": ["**/website/**"],
+      "css": {
+        "parser": {
+          "tailwindDirectives": true
+        }
+      },
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noReactNativeRawText": "off",
+            "noSolidDestructuredProps": "off",
+            "noUnresolvedImports": "off",
+            "useImportExtensions": {
+              "level": "error",
+              "options": {
+                "forceJsExtensions": false
+              }
+            }
+          },
+          "performance": {
+            "noJsxPropsBind": "off",
+            "useSolidForComponent": "off"
+          },
+          "style": {
+            "noHexColors": "off",
+            "noJsxLiterals": "off"
+          },
+          "suspicious": {
+            "noAlert": "off",
+            "noArrayIndexKey": "off",
+            "noReactSpecificProps": "off"
+          },
+          "nursery": {
+            "noTailwindArbitraryValue": "off",
+            "noTailwindRestyledComponents": "off",
+            "noUndeclaredClasses": "off",
+            "useLayeredStyles": "off",
+            "useReactFunctionComponentDefinition": "off",
+            "useStrictBooleanExpressions": "off",
+            "useTailwindStaticClassStrings": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/mcr.config.ts", "**/website/vite.config.ts"],
       "linter": {
         "rules": {
           "style": {
